@@ -1,0 +1,38 @@
+{
+	"name": "Cripay",
+	"description": "Crypto payments for the Gesior shop's points: a Cripay checkout per order and a signed webhook that adds the points once per payment.",
+	"version": "1.0.0",
+	"type": "plugin",
+	"license": "MIT",
+	"author": "Cripay",
+	"contact": "https://cripay.app/for/myaac",
+	"require": {
+		"myaac": "1.6",
+		"php": "8.1",
+		"php-ext": "curl",
+		"gesior-shop-system": ">=8.1"
+	},
+	"autoload": {
+		"init": true
+	},
+	"settings": "plugins/cripay/settings.php",
+	"hooks": {
+		"cripay-shop-enabled": {
+			"type": "GESIOR_SHOP_ENABLED",
+			"file": "plugins/cripay/hooks/shop-enabled.php"
+		},
+		"cripay-shop-gateways": {
+			"type": "GESIOR_SHOP_GATEWAYS",
+			"file": "plugins/cripay/hooks/gateways.php"
+		},
+		"cripay-admin-menu": {
+			"type": "ADMIN_MENU",
+			"file": "plugins/cripay/hooks/admin-menu.php"
+		}
+	},
+	"install": "plugins/cripay/install.php",
+	"uninstall": [
+		"plugins/cripay.json",
+		"plugins/cripay"
+	]
+}
